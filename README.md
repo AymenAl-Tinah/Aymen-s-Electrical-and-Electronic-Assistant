@@ -17,9 +17,12 @@ Aymen's Electrical Assistant is a professional-grade AI system that combines adv
 
 Watch Aymen's Electrical Assistant in action! See how the AI-powered system analyzes electronic components, provides professional engineering consultation, and generates comprehensive reports.
 
-[![Aymen's Electrical Assistant Demo](https://img.youtube.com/vi/YOUR_VIDEO_ID/maxresdefault.jpg)](https://www.youtube.com/watch?v=YOUR_VIDEO_ID)
+<!-- Upload your video by creating a GitHub issue, drag the video file, and copy the generated link here -->
+<!-- Example: https://github.com/user/repo/assets/12345678/video-id.mp4 -->
 
-*Click the image above to watch the full demonstration video*
+**📹 [Download Demo Video](./Electrical&Electronics_Assistant_Video.mp4)**
+
+> **To embed the video**: Create a new GitHub issue, drag your `Electrical&Electronics_Assistant_Video.mp4` file into the issue description, copy the generated link (starts with `https://github.com/...assets/...`), and replace the placeholder above.
 
 ### **Video Highlights:**
 - 🔍 **Component Recognition**: See AI identify electronic components from images
@@ -28,7 +31,7 @@ Watch Aymen's Electrical Assistant in action! See how the AI-powered system anal
 - 🛡️ **Safety Assessment**: View comprehensive electrical safety evaluation
 - 🎨 **Modern Interface**: Experience the sleek, responsive user interface
 
-> **Note**: Replace `YOUR_VIDEO_ID` with your actual YouTube video ID once you upload your demo video.
+*The video demonstrates the complete workflow from component upload to professional report generation.*
 
 ## ✨ **Key Features**
 
