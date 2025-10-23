@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+
+# Flask
+instance/
+.webassets-cache
+
+# Uploads and generated files
+uploads/*
+!uploads/.gitkeep
+reports/*
+!reports/.gitkeep
+history/*
+!history/.gitkeep
+sessions/*
+!sessions/.gitkeep
+
+# API Keys
+config.py
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

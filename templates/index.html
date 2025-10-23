@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aymen's Electrical Assistant - Professional Engineering System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <div class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-microchip"></i>
+                    <h1>Aymen's Electrical Assistant</h1>
+                    <p class="logo-subtitle">by Aymen's Labs</p>
+                </div>
+                <div class="header-info">
+                    <!-- API Status Indicator -->
+                    <div class="api-status" id="apiStatus">
+                        {% if api_ready %}
+                            <span class="status-indicator online">🟢 ONLINE</span>
+                        {% else %}
+                            <span class="status-indicator offline">🔴 {{ api_status }}</span>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Model Selector -->
+                    {% if api_ready and available_models %}
+                    <div class="model-selector">
+                        <label for="modelSelect">AI Model:</label>
+                        <select id="modelSelect" class="model-dropdown">
+                            {% for model in available_models %}
+                                <option value="{{ model.name }}" 
+                                    {% if model.name == current_model %}selected{% endif %}>
+                                    {{ model.display_name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    {% endif %}
+                    
+                    <span class="session-info" id="sessionInfo">No active session</span>
+                    <button class="btn btn-secondary" id="newSessionBtn">
+                        <i class="fas fa-plus"></i> New Session
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Welcome Screen -->
+            <div class="welcome-screen" id="welcomeScreen">
+                <div class="welcome-content">
+                    <div class="welcome-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h2>AI-Powered Engineering Design System</h2>
+                    <p class="welcome-description">
+                        Upload images of electrical/electronic components for professional analysis,
+                        design assistance, and comprehensive engineering documentation.
+                    </p>
+                    
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <i class="fas fa-camera"></i>
+                            <h3>Component Recognition</h3>
+                            <p>Advanced AI identifies resistors, capacitors, ICs, and more</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-comments"></i>
+                            <h3>Interactive Chat</h3>
+                            <p>Ask questions about specifications, datasheets, and alternatives</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-project-diagram"></i>
+                            <h3>Design Assistance</h3>
+                            <p>Get circuit design suggestions with safety guidelines</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-file-alt"></i>
+                            <h3>Professional Reports</h3>
+                            <p>Generate engineer-grade documentation in DOCX format</p>
+                        </div>
+                    </div>
+
+
+                    <button class="btn btn-primary btn-large" id="startBtn">
+                        <i class="fas fa-rocket"></i> Start New Analysis
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Interface -->
+            <div class="chat-interface" id="chatInterface" style="display: none;">
+                <div class="chat-container">
+                    <!-- Upload Section -->
+                    <div class="upload-section" id="uploadSection">
+                        <div class="upload-area" id="uploadArea">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h3>Upload Component Images</h3>
+                            <p>Drag & drop images here or click to browse</p>
+                            <p class="upload-hint">Supports: JPG, PNG, GIF, BMP, WebP (Max 10MB, up to 5 images)</p>
+                            <input type="file" id="fileInput" accept="image/*" multiple style="display: none;">
+                            <button class="btn btn-primary" id="browseBtn">
+                                <i class="fas fa-folder-open"></i> Browse Files
+                            </button>
+                        </div>
+                        <div class="image-preview" id="imagePreview"></div>
+                    </div>
+
+                    <!-- Chat Messages -->
+                    <div class="chat-messages" id="chatMessages"></div>
+
+                    <!-- Loading Animation (Google AI Style) -->
+                    <div class="loading-animation" id="loadingAnimation" style="display: none;">
+                        <div class="loading-dots">
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                        </div>
+                        <p>Assistant analyzing your request...</p>
+                    </div>
+
+                    <!-- Suggested Questions -->
+                    <div class="suggested-questions" id="suggestedQuestions" style="display: none;">
+                        <h4><i class="fas fa-lightbulb"></i> Suggested Questions:</h4>
+                        <div class="suggestions-container" id="suggestionsContainer"></div>
+                    </div>
+
+                    <!-- Chat Input -->
+                    <div class="chat-input-container">
+                        <div class="message-counter" id="messageCounter">
+                            Messages: <span id="messageCount">0</span> / <span id="maxMessages">50</span>
+                        </div>
+                        <div class="chat-input">
+                            <textarea 
+                                id="messageInput" 
+                                placeholder="Ask about components, specifications, design ideas..."
+                                rows="1"
+                            ></textarea>
+                            <button class="btn btn-icon" id="sendBtn" disabled>
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn btn-success" id="generateReportBtn" disabled>
+                                <i class="fas fa-file-download"></i> Generate Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+    <!-- Modal for Max Messages -->
+    <div class="modal" id="maxMessagesModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-info-circle"></i>
+                <h3>Session Limit Reached</h3>
+            </div>
+            <div class="modal-body">
+                <p>You've reached the maximum number of messages for this session.</p>
+                <p>Start a new session to continue your analysis.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="modalNewSessionBtn">
+                    <i class="fas fa-plus"></i> Start New Session
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Professional Footer -->
+    <footer class="professional-footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>© 2025 Aymen's Labs. Professional Electrical and Electronic Design Assistance.</p>
+                <p>Always follow safety guidelines. Consult licensed electrician for mains voltage work.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
