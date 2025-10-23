@@ -99,7 +99,7 @@ Modern Web Browser
 ### **API Setup**
 ```python
 # config.py
-GEMINI_API_KEY = "your-gemini-api-key-here"
+GEMINI_API_KEY = "YOUR_GEMINI_API_KEY_HERE"
 DEFAULT_MODEL = "gemini-1.5-flash"  # Recommended for free tier
 MAX_IMAGE_SIZE_MB = 10
 ```

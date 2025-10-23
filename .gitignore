@@ -23,7 +23,6 @@ sessions/*
 !sessions/.gitkeep
 
 # API Keys
-config.py
 .env
 
 # IDE
